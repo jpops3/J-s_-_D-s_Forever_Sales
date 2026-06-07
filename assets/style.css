@@ -1,0 +1,147 @@
+/* Global styles and theme */
+:root{
+  --bg:#ffffff;
+  --text:#111111;
+  --accent1:#ff8c00; /* orange */
+  --accent2:#ff2d00; /* red */
+  --gold:#ffd700;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background-color:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background-image:
+    repeating-linear-gradient(135deg, transparent 0 120px, rgba(255,45,0,0.18) 120px 124px),
+    repeating-linear-gradient(155deg, transparent 0 160px, rgba(255,45,0,0.18) 160px 164px),
+    repeating-linear-gradient(110deg, transparent 0 140px, rgba(255,140,0,0.18) 140px 144px);
+  background-size: 200% 200%;
+  background-position: center top;
+}
+header{
+  background:linear-gradient(135deg, rgba(255,140,0,0.08), rgba(255,45,0,0.06));
+  text-align:center;
+  padding:50px 20px;
+  border-bottom:4px solid var(--accent1);
+}
+header h1{font-size:3rem;color:var(--accent1)}
+header p{margin-top:10px;font-size:1.1rem;color:var(--text)}
+nav{background:transparent;padding:12px;text-align:center}
+nav a{color:var(--accent1);text-decoration:none;margin:0 12px;font-weight:bold}
+nav a:hover{color:var(--accent2)}
+.hero{padding:80px 20px;text-align:center}
+.hero h2{color:var(--accent1);font-size:2.25rem}
+h1, h2, h3, .title { color: var(--accent1); }
+.btn{display:inline-block;background:var(--accent1);color:#fff;padding:12px 25px;border-radius:8px;text-decoration:none;font-weight:700;margin-top:20px;box-shadow:0 10px 20px rgba(255,140,0,0.25);margin-right:12px}
+.btn-secondary{display:inline-block;background:transparent;color:var(--accent1);border:2px solid var(--accent1);padding:10px 23px;border-radius:8px;text-decoration:none;font-weight:700;margin-top:20px}
+.btn-secondary:hover{background:rgba(255,140,0,0.08)}
+.section{padding:60px 20px;text-align:center}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-top:30px}
+.card{background:#fff;width:300px;padding:25px;border-radius:10px;border:2px solid rgba(0,0,0,0.06);box-shadow:0 6px 18px rgba(0,0,0,0.06);text-decoration:none;color:var(--text)}
+.card h3{color:var(--accent2);margin-bottom:12px}
+.card p{background:transparent;border:none;box-shadow:none;padding:0;margin:0}
+.container{max-width:900px;margin:30px auto;background:transparent;padding:20px;border-radius:8px}
+p, address, ul, ol, blockquote{
+  background:#b2f5ea;
+  border:1px solid rgba(0,0,0,0.08);
+  border-radius:10px;
+  padding:18px;
+  margin:1.5rem 0;
+  box-shadow:0 12px 22px rgba(0,0,0,0.08);
+  color:#000;
+}
+.address-box{
+  padding:18px;
+}
+footer{background:transparent;text-align:center;padding:25px;border-top:4px solid var(--accent1);}
+footer a{color:var(--accent2);text-decoration:none}
+/* focus styles */
+:focus{outline:3px solid rgba(255,165,0,0.15);outline-offset:2px}
+.skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{left:10px;top:10px;width:auto;height:auto;background:#fff;color:#000;padding:8px 12px;z-index:1000}
+
+/* Mechanical page retro background */
+body.mechanical-page{
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.96)),
+    url('assets/mechanical-bg.jpg'),
+    url('assets/mechanical-bg.svg');
+  background-size:cover;
+  background-position:center top;
+  background-attachment:fixed;
+  color:#0f0f0f;
+}
+body.mechanical-page .container{
+  background:rgba(255,255,255,0.94);
+  border:2px solid rgba(255,140,0,0.3);
+  box-shadow:0 20px 60px rgba(0,0,0,0.14);
+}
+body.mechanical-page header{
+  background:rgba(0,0,0,0.5);
+  border-bottom:4px solid #ff4500;
+}
+body.mechanical-page header h1{
+  color:#ffffff;
+  text-shadow:0 0 10px rgba(255,69,0,0.9), 0 0 30px rgba(255,140,0,0.65);
+  letter-spacing:0.15em;
+}
+body.mechanical-page h2,
+body.mechanical-page h3{
+  color:#ff2d00;
+  text-shadow:0 0 8px rgba(255,140,0,0.75);
+}
+body.mechanical-page p,
+body.mechanical-page a,
+body.mechanical-page li{
+  color:#1a1a1a;
+}
+body.mechanical-page .btn{
+  background:linear-gradient(90deg, #ff8c00, #ff2d00);
+  color:#fff;
+  box-shadow:0 10px 30px rgba(255,45,0,0.25);
+}
+body.mechanical-page .container h2,
+body.mechanical-page .container h3{
+  font-family:'Segoe UI', 'Roboto', sans-serif;
+}
+body.mechanical-page .container section{
+  border:2px dashed rgba(255,45,0,0.25);
+  padding:18px;
+  border-radius:16px;
+}
+
+/* Confetti styles */
+.confetti{
+  position:fixed;
+  top:0;
+  width:10px;
+  height:14px;
+  opacity:0.95;
+  z-index:9999;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+@keyframes confetti-fall{
+  0%{transform:translateY(-10vh) rotateZ(0) translateX(0);opacity:1}
+  100%{transform:translateY(110vh) rotateZ(520deg) translateX(30px);opacity:0}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .confetti{display:none}
+}
+
+/* Utility */
+.container{max-width:900px;margin:30px auto;background:#fff;padding:20px;border-radius:8px}
+.nav-breadcrumb{margin:10px 0}
+table{background:#fff}
+caption{font-weight:700}
+
+/* dark-mode safe fallback for shadows */
+@media (prefers-color-scheme: dark){
+  body{background:linear-gradient(#111,#111)}
+}
